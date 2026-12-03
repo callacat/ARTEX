@@ -20,6 +20,26 @@ set -u
 
 cd "$(dirname "$0")" || exit 1
 
+# DNS / 内网依赖的运行时改写。
+#
+# 为什么不在 compose 里写 dns:：容器用 network_mode: service:<x> 共享 netns 时，
+# Docker 直接拒绝该组合（conflicting options: dns and the network mode）。
+# 但 /etc/resolv.conf 与 /etc/hosts 在容器内是可写的 bind mount，所以启动时改：
+#   ARTEX_DNS         —— 解析器地址（例 1.1.1.1）。留空 = 不动 Docker 默认(127.0.0.11)。
+#   ARTEX_EXTRA_HOSTS —— 「ip=name」空格分隔，写进 /etc/hosts 顶掉对容器名的解析需求。
+if [ -n "${ARTEX_DNS:-}" ]; then
+	printf 'nameserver %s\noptions edns0 trust-ad\n' "$ARTEX_DNS" > /etc/resolv.conf 2>/dev/null \
+		|| echo "[artex] 改写 /etc/resolv.conf 失败，沿用 Docker 默认" >&2
+fi
+if [ -n "${ARTEX_EXTRA_HOSTS:-}" ]; then
+	for kv in $ARTEX_EXTRA_HOSTS; do
+		ip=${kv%%=*}; name=${kv#*=}
+		[ -n "$ip" ] && [ -n "$name" ] || continue
+		grep -qE "[[:space:]]${name}$" /etc/hosts 2>/dev/null \
+			|| printf '%s %s\n' "$ip" "$name" >> /etc/hosts 2>/dev/null
+	done
+fi
+
 BIN=./artex
 [ -x "$BIN" ] || { echo "[artex] 找不到可执行文件 $BIN" >&2; exit 1; }
 

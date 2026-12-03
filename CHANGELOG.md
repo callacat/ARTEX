@@ -6,6 +6,14 @@
 
 ## [v0.4.0] - 2026-12-03
 
+### 构建 / CI
+
+#### 修复的问题
+
+- `release.yml` 删掉推 **Docker Hub `autumn27/artex`** 的 `docker` job：它是上游遗留，需要本仓
+  没有的 `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN`，打第一个 tag 时直接 `Username and password
+  required` 失败；镜像本来就由 `docker.yml` 推 ghcr，这个 job 冗余且指向别人的命名空间。
+
 ### 容器镜像
 
 #### 新增的功能

@@ -240,6 +240,11 @@ func shouldFailover(ctx context.Context, err error) bool {
 		return true // no status → transport-level failure (reset / DNS / timeout)
 	case code == 400:
 		return false // bad or over-long request: identical everywhere
+	case code == 422:
+		// 上游网关用它表达「model not found / 模型不可用」（axonhub 就是 422
+		// invalid_model_error），这是 profile 级问题——换一个配置就可能成功。
+		// 它也可能表示请求体不可处理，那种情况链会正常耗尽并冷却，不会死锁。
+		return true
 	case code == 401, code == 402, code == 403, code == 404, code == 408, code == 429:
 		return true
 	case code >= 500:

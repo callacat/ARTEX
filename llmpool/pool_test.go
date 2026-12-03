@@ -234,6 +234,7 @@ func TestShouldFailoverByStatus(t *testing.T) {
 		want   bool
 	}{
 		{400, false}, // bad/over-long request fails identically everywhere
+		{422, true},  // "model not found" from a gateway is profile-specific; also nipped by the chain if the body is wrong
 		{401, true}, {402, true}, {403, true}, {404, true},
 		{408, true}, {429, true}, {500, true}, {503, true},
 		{200, false},

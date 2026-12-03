@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+### 构建 / CI
+
+#### 修复的问题
+
+- 修复 `Dockerfile`：本地 `replace ./norma` 的模块在 `go mod download` 之前未拷入，导致
+  `docker compose build` 报 `reading norma/go.mod: no such file or directory`（README 里的自建路径原先跑不通）。
+
+#### 新增的功能
+
+- 新增 `.github/workflows/docker.yml`：`main` / tag 触发 buildx 构建 `linux/amd64` + `linux/arm64`
+  镜像并推送到 `ghcr.io/callacat/artex`（GHA 缓存），运行机只需 `docker pull`，不再本地编译。
+
 ## [0.3.15] - 2026-10-07
 
 ### 拦截

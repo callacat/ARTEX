@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 联网搜索
+
+#### 新增的功能
+
+- 新增自建 **SearXNG** 搜索后端（`web_search_backend=searxng`，无需 API Key）：向本地
+  SearXNG 实例的 JSON API 取结果，适合 ddgs 被 DuckDuckGo 限流（HTTP 202）的环境。
+  实例地址由环境变量 `ARTEX_SEARXNG_URL` 指定（默认 `http://searxng:8080`，即同一
+  docker 网络内的 compose 服务名）；SearXNG 侧需在 `settings.yml` 打开 `json` 输出格式。
+
 ### 构建 / CI
 
 #### 修复的问题

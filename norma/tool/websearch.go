@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -136,8 +137,14 @@ func newSearchProvider(cfg WebSearchConfig) (searchProvider, error) {
 			return nil, fmt.Errorf("web_search: backend %q requires a model name", backend)
 		}
 		return &deepseekProvider{apiKey: key, model: model, client: client, endpoint: deepseekMessagesURL(base)}, nil
+	case "searxng":
+		base := strings.TrimSpace(os.Getenv("ARTEX_SEARXNG_URL"))
+		if base == "" {
+			base = searxngDefaultBase
+		}
+		return &searxngProvider{client: client, endpoint: strings.TrimRight(base, "/") + "/search"}, nil
 	default:
-		return nil, fmt.Errorf("web_search: unknown backend %q (want \"ddgs\", \"brave-free\", \"tavily\", or \"deepseek\")", backend)
+		return nil, fmt.Errorf("web_search: unknown backend %q (want \"ddgs\", \"brave-free\", \"tavily\", \"deepseek\", or \"searxng\")", backend)
 	}
 }
 
@@ -363,6 +370,67 @@ func (p *braveProvider) Search(ctx context.Context, query string, limit int) ([]
 			Title:       r.Title,
 			URL:         r.URL,
 			Description: r.Description,
+			Position:    len(out) + 1,
+		})
+	}
+	return out, nil
+}
+
+// ─── SearXNG (self-hosted, no key) ───────────────────────────────────────────
+// Queries a local SearXNG instance's JSON API. No API key, no third party: the
+// instance aggregates upstream engines itself, so per-engine rate limits and
+// captchas stay on the instance's IP instead of the agent's WARP/IP egress.
+// Base URL comes from ARTEX_SEARXNG_URL (default http://searxng:8080, i.e. the
+// compose service name on the shared docker network).
+
+const searxngDefaultBase = "http://searxng:8080"
+
+type searxngProvider struct {
+	client   *http.Client
+	endpoint string
+}
+
+func (p *searxngProvider) Name() string { return "searxng" }
+
+func (p *searxngProvider) Search(ctx context.Context, query string, limit int) ([]SearchResult, error) {
+	q := url.Values{"q": {query}, "format": {"json"}, "safesearch": {"0"}}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, p.endpoint+"?"+q.Encode(), nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0")
+	resp, err := p.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("SearXNG returned HTTP %d", resp.StatusCode)
+	}
+	var payload struct {
+		Results []struct {
+			Title   string `json:"title"`
+			URL     string `json:"url"`
+			Content string `json:"content"`
+		} `json:"results"`
+	}
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, maxFetchBytes))
+	if err := json.Unmarshal(raw, &payload); err != nil {
+		return nil, fmt.Errorf("could not parse SearXNG response (is the JSON format enabled in settings.yml?): %w", err)
+	}
+	var out []SearchResult
+	for _, r := range payload.Results {
+		if len(out) >= limit {
+			break
+		}
+		if r.URL == "" {
+			continue
+		}
+		out = append(out, SearchResult{
+			Title:       r.Title,
+			URL:         r.URL,
+			Description: r.Content,
 			Position:    len(out) + 1,
 		})
 	}

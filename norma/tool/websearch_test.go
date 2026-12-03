@@ -27,6 +27,46 @@ func TestNewWebSearchConfig(t *testing.T) {
 	}
 }
 
+func TestSearxngSearchParse(t *testing.T) {
+	payload := `{"results":[
+	  {"title":"First","url":"https://example.com/a","content":"first snippet","engine":"google"},
+	  {"title":"NoURL","url":"","content":"dropped"},
+	  {"title":"Second","url":"https://example.org/b","content":"second snippet","engine":"bing"}
+	]}`
+	var gotQuery, gotFormat string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotQuery = r.URL.Query().Get("q")
+		gotFormat = r.URL.Query().Get("format")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(payload))
+	}))
+	defer srv.Close()
+
+	// endpoint is built as base + "/search"; point the provider at the httptest root.
+	p := &searxngProvider{client: srv.Client(), endpoint: srv.URL + "/search"}
+	res, err := p.Search(context.Background(), "test query", 5)
+	if err != nil {
+		t.Fatalf("Search: %v", err)
+	}
+	if gotQuery != "test query" || gotFormat != "json" {
+		t.Fatalf("unexpected upstream request q=%q format=%q", gotQuery, gotFormat)
+	}
+	if len(res) != 2 || res[0].URL != "https://example.com/a" || res[1].URL != "https://example.org/b" {
+		t.Fatalf("want 2 url-bearing results, got %+v", res)
+	}
+	if res[0].Description != "first snippet" || res[0].Position != 1 {
+		t.Fatalf("unexpected first result: %+v", res[0])
+	}
+	t.Setenv("ARTEX_SEARXNG_URL", "http://searx.example:8080/")
+	prov, err := newSearchProvider(WebSearchConfig{Backend: "searxng"})
+	if err != nil {
+		t.Fatalf("searxng should build without key: %v", err)
+	}
+	if got := prov.(*searxngProvider).endpoint; got != "http://searx.example:8080/search" {
+		t.Fatalf("ARTEX_SEARXNG_URL not applied: %q", got)
+	}
+}
+
 func TestDDGSSearchParse(t *testing.T) {
 	// Minimal fixture mimicking the html.duckduckgo.com/html/ result markup,
 	// including the //duckduckgo.com/l/?uddg= redirect wrapper.
@@ -114,8 +154,8 @@ func TestBraveHTTPError(t *testing.T) {
 func TestUnwrapDDGHref(t *testing.T) {
 	cases := map[string]string{
 		"//duckduckgo.com/l/?uddg=https%3A%2F%2Fx.com%2Fy&rut=z": "https://x.com/y",
-		"https://plain.example/path":                            "https://plain.example/path",
-		"":                                                      "",
+		"https://plain.example/path":                             "https://plain.example/path",
+		"":                                                       "",
 	}
 	for in, want := range cases {
 		if got := unwrapDDGHref(in); got != want {

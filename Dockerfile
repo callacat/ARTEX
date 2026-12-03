@@ -26,6 +26,9 @@ ARG TARGETARCH
 ARG GOPROXY=https://goproxy.cn,https://proxy.golang.org,direct
 WORKDIR /src
 COPY go.mod go.sum ./
+# norma 是本地 replace 目录（go.mod: replace ... => ./norma），go mod download 前必须
+# 先把它自己的 go.mod 放进来，否则 "reading norma/go.mod: no such file or directory"。
+COPY norma/go.mod ./norma/
 RUN go mod download
 COPY . .
 # 前端静态产物从 web 阶段拷入（.dockerignore 已排除宿主 dist，不会冲突）

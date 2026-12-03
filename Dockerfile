@@ -74,6 +74,12 @@ RUN set -eux; \
     chmod +x /usr/local/bin/nuclei /usr/local/bin/ffuf; \
     nuclei -version | head -1; ffuf -V | head -1; \
     nuclei -update-templates -silent || echo "WARN: 模板未预装（构建期取不到），运行期 nuclei -update-templates"
+# 字典：ffuf 没有字典等于没装。只放两份最常用的（合计 ~200KB），够跑常规目录/参数爆破；
+# 需要更大字典时按任务再拉 SecLists（走 WARP）。
+RUN mkdir -p /app/wordlists \
+    && curl -fsSL -o /app/wordlists/common.txt "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt" \
+    && curl -fsSL -o /app/wordlists/raft-small-words.txt "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-small-words.txt" \
+    && wc -l /app/wordlists/*.txt
 WORKDIR /app
 # 构建阶段产出的单二进制（内嵌前端）
 COPY --from=gobuild /out/artex /app/artex

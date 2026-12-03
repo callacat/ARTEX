@@ -11,6 +11,8 @@
 - 运行镜像补装 recon 工具链：**nuclei 3.11.1**（含构建期预装的模板）与 **ffuf 2.3.0**，
   按 buildx 注入的 `TARGETARCH` 取对应静态二进制，amd64/arm64 均可用；并预置
   `/app/wordlists/{common.txt,raft-small-words.txt}` 两份常用字典。
+- 启动脚本支持 `ARTEX_SKILL_DIR` 播种：该目录指向持久卷时，启动先把镜像内置 skill 拷入
+  （不覆盖已有文件），使 agent 用 `create_skill` 新建/改过的 skill 不随镜像更新丢失。
 - 启动脚本支持 `ARTEX_DNS` / `ARTEX_EXTRA_HOSTS`：在容器内改写 `/etc/resolv.conf` 与
   `/etc/hosts`。用于「容器用 `network_mode: service:<x>` 共享 netns 时 Docker 拒绝 `dns:`
   配置（conflicting options）」的场景——把 DNS 指向公网解析器，使域名查询也走 egress 网络。

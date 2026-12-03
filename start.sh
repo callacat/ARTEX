@@ -40,6 +40,14 @@ if [ -n "${ARTEX_EXTRA_HOSTS:-}" ]; then
 	done
 fi
 
+# skill 目录播种：ARTEX_SKILL_DIR 指向持久卷时（例 /app/data/skills），先把镜像内置的
+# skill 拷进去（-n 不覆盖，agent 自己建的/改过的优先），这样 create_skill 的产物不会
+# 随镜像更新消失，同时新镜像新增的内置 skill 也能补上。
+if [ -n "${ARTEX_SKILL_DIR:-}" ] && [ -d /app/skills ] && [ "${ARTEX_SKILL_DIR}" != "/app/skills" ]; then
+	mkdir -p "$ARTEX_SKILL_DIR" 2>/dev/null
+	cp -an /app/skills/. "$ARTEX_SKILL_DIR"/ 2>/dev/null || true
+fi
+
 BIN=./artex
 [ -x "$BIN" ] || { echo "[artex] 找不到可执行文件 $BIN" >&2; exit 1; }
 

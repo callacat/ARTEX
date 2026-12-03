@@ -58,6 +58,22 @@ RUN npm install -g @playwright/mcp@latest @playwright/cli@latest playwright@late
     && playwright-cli --help \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
+# recon 工具链补装：nuclei（模板化漏洞扫描）+ ffuf（目录/参数爆破）。
+# 静态二进制，架构由 buildx 注入的 TARGETARCH 决定；nuclei 模板在构建期预装，
+# 运行时不必联网更新（也少一次对外请求）。
+ARG TARGETARCH
+ARG NUCLEI_VER=3.11.1
+ARG FFUF_VER=2.3.0
+RUN set -eux; \
+    case "${TARGETARCH:-amd64}" in arm64) NA=arm64 ;; *) NA=amd64 ;; esac; \
+    curl -fsSL -o /tmp/nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VER}/nuclei_${NUCLEI_VER}_linux_${NA}.zip"; \
+    unzip -q -o /tmp/nuclei.zip -d /usr/local/bin nuclei; \
+    curl -fsSL -o /tmp/ffuf.tgz "https://github.com/ffuf/ffuf/releases/download/v${FFUF_VER}/ffuf_${FFUF_VER}_linux_${NA}.tar.gz"; \
+    tar -xzf /tmp/ffuf.tgz -C /usr/local/bin ffuf; \
+    rm -f /tmp/nuclei.zip /tmp/ffuf.tgz; \
+    chmod +x /usr/local/bin/nuclei /usr/local/bin/ffuf; \
+    nuclei -version | head -1; ffuf -V | head -1; \
+    nuclei -update-templates -silent || echo "WARN: 模板未预装（构建期取不到），运行期 nuclei -update-templates"
 WORKDIR /app
 # 构建阶段产出的单二进制（内嵌前端）
 COPY --from=gobuild /out/artex /app/artex

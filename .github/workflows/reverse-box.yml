@@ -39,6 +39,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   recon:
@@ -175,11 +176,11 @@ jobs:
               done
           du -sh keep 2>/dev/null || true
 
-      - name: 提交结果回仓库
+      - name: 提交结果回仓库（re/ 只保留最近 5 次）
         env:
           RUN: ${{ github.run_id }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           dest="re/$RUN"
           rm -rf "$dest"
           mkdir -p "$dest"
@@ -194,9 +195,32 @@ jobs:
           \`GET https://api.github.com/repos/${{ github.repository }}/contents/re/$RUN/report.md?ref=main\`（带 token）
           或 raw：\`https://raw.githubusercontent.com/${{ github.repository }}/main/re/$RUN/report.md\`
           EOF
+          # re/ 只保留最近 5 次，避免仓库随运行次数膨胀
+          ls -1d re/*/ 2>/dev/null | sed 's#re/##; s#/##' | sort -n | head -n -5 | while read -r old; do
+            [ -n "$old" ] && rm -rf "re/$old" && echo "pruned re/$old"
+          done
           git config user.name "reverse-box"
           git config user.email "reverse-box@users.noreply.github.com"
-          git add "$dest"
-          git commit -m "re: run $RUN ($(date -u +%FT%TZ))" || { echo "nothing to commit"; exit 0; }
-          git pull --rebase origin main || true
-          git push
+          git add -A re
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "re: run $RUN (+prune, keep 5) ($(date -u +%FT%TZ))"
+          for i in 1 2 3; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            git push && break || sleep 5
+          done
+
+      - name: 清理旧 run 记录（保留最近 5 次）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUR: ${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          gh run list --workflow reverse-box.yml --limit 100 --json databaseId,status \
+            --jq '.[] | select(.status=="completed") | .databaseId' \
+            | grep -vx "${CUR}" | tail -n +6 \
+            | while read -r id; do
+                [ -n "$id" ] && gh run delete "$id" && echo "deleted run $id"
+              done || true
+          echo "--- 剩余 run ---"
+          gh run list --workflow reverse-box.yml --limit 10

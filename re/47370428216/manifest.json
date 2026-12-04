@@ -1,6 +1,0 @@
-{"run":"47370428216","sha256":"c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e","size":5037080,"ops":"file,upx,binwalk","files":[
-{"path":"out/report.md","size":2526,"sha256_16":"a2d46d4cafb5b9e6"},
-{"path":"out/binwalk-scan.txt","size":1497,"sha256_16":"0b274e4c1ba3b1ab"},
-{"path":"out/upx.txt","size":361,"sha256_16":"4bcb5f273f0f6044"},
-{"path":"out/manifest.json","size":147,"sha256_16":"b8b4c27a835028c9"},
-{"path":"out/file.txt","size":118,"sha256_16":"25252a021de640b2"}]}

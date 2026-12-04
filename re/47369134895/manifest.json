@@ -1,0 +1,7 @@
+{"run":"47369134895","sha256":"c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e","size":5037080,"ops":"file,strings,upx,7z","files":[
+{"path":"out/strings.txt","size":24885,"sha256_16":"fd378f3b0dadddc3"},
+{"path":"out/report.md","size":2167,"sha256_16":"b23b1bd9b41b2890"},
+{"path":"out/7z-list.txt","size":622,"sha256_16":"186c64ab94b6e459"},
+{"path":"out/upx.txt","size":361,"sha256_16":"4bcb5f273f0f6044"},
+{"path":"out/manifest.json","size":150,"sha256_16":"46c1739595527c33"},
+{"path":"out/file.txt","size":118,"sha256_16":"25252a021de640b2"}]}

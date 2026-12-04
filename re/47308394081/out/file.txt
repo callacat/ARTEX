@@ -1,1 +1,0 @@
-sample.bin: Zip archive data, at least v1.0\012-  to extract, compression method=store\012- data

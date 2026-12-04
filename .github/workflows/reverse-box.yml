@@ -90,7 +90,7 @@ jobs:
                 timeout 480 binwalk sample.bin > out/binwalk-scan.txt 2>&1 || true
                 timeout 480 binwalk -e --run-as=root sample.bin >> out/binwalk-scan.txt 2>&1 || true ;;
               strings)
-                strings -n 8 sample.bin | head -3000 > out/strings.txt ;;
+                strings -n 8 sample.bin | grep -aE '^[[:print:]]{8,}$' | head -5000 > out/strings.txt ;;
               upx)
                 timeout 120 upx -l sample.bin > out/upx.txt 2>&1 || true ;;
               *)
@@ -130,14 +130,24 @@ jobs:
             head -60 out/binwalk-scan.txt 2>/dev/null || echo "(未跑 binwalk)"
             echo '```'
             echo
+            echo "## 7z 列表（前 60 行）"
+            echo '```'
+            head -60 out/7z-list.txt 2>/dev/null || echo "(未跑 7z)"
+            echo '```'
+            echo
             echo "## upx"
             echo '```'
             head -20 out/upx.txt 2>/dev/null || echo "(未跑 upx)"
             echo '```'
             echo
-            echo "## 关键字符串（前 80 行，完整见 out/strings.txt 前 3000 条）"
+            echo "## 字符串命中（URL / 路径 / 版本 / 关键词）"
             echo '```'
-            head -80 out/strings.txt 2>/dev/null || echo "(未跑 strings)"
+            grep -aEi 'https?://|\.(exe|dll|so|dylib|json|ini|cfg)\b|version|leigod|acc-gw|router|socks' out/strings.txt 2>/dev/null | head -60 || echo "(无命中)"
+            echo '```'
+            echo
+            echo "## 原始字符串（前 40 行，完整见 out/strings.txt）"
+            echo '```'
+            head -40 out/strings.txt 2>/dev/null || echo "(未跑 strings)"
             echo '```'
           } > out/report.md
 

@@ -91,7 +91,7 @@ jobs:
                 timeout 480 binwalk sample.bin > out/binwalk-scan.txt 2>&1 || true
                 timeout 480 binwalk -e --run-as=root sample.bin >> out/binwalk-scan.txt 2>&1 || true ;;
               strings)
-                strings -n 8 sample.bin | grep -aE '^[[:print:]]{8,}$' | head -5000 > out/strings.txt ;;
+                strings -n 8 sample.bin 2>/dev/null | grep -aE '^[[:print:]]{8,}$' | head -5000 > out/strings.txt || true ;;
               upx)
                 timeout 120 upx -l sample.bin > out/upx.txt 2>&1 || true ;;
               *)
@@ -162,7 +162,7 @@ jobs:
                 h=$(sha256sum "$p" | cut -c1-16)
                 [ $first -eq 1 ] && first=0 || echo ","
                 printf '{"path":"%s","size":%s,"sha256_16":"%s"}' "$p" "$sz" "$h"
-              done
+              done || true
             done
             echo "]}"
           } > out/manifest.json
@@ -173,7 +173,7 @@ jobs:
             | grep -Ei '\.(exe|dll|so|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt)$' \
             | head -60 | while read -r f; do
                 mkdir -p "keep/$(dirname "$f")"; cp -p "$f" "keep/$f" 2>/dev/null || true
-              done
+              done || true
           du -sh keep 2>/dev/null || true
 
       - name: 提交结果回仓库（re/ 只保留最近 5 次）

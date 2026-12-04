@@ -1,9 +1,9 @@
-# reverse-box run 47369134895
+# reverse-box run 47369806208
 
 - 样本: http://119.3.40.126/router_plugin/acc-gw.linux.amd64
 - sha256: c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e
 - size: 5037080
-- ops: file,strings,upx,7z
+- ops: file,upx,strings,7z
 - note: ARTEX 请求（网关代投）
 
 ## 文件类型

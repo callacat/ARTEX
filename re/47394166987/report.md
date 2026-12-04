@@ -1,14 +1,14 @@
-# reverse-box run 47393174913
+# reverse-box run 47394166987
 
 - 样本: http://119.3.40.126/router_plugin/acc-gw.linux.amd64
 - sha256: c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e
 - size: 5037080
-- ops: upx,file,strings
-- note: ARTEX 请求（网关代投）
+- ops: upx,strings
+- note: 请解壳UPX后对去壳二进制(~13MB)跑GoReSym/gopclntab提取函数名、完整strings、定位plug/check签名构造/HMAC密钥派生/AES-CFB包体逻辑，返回文本产物
 
 ## 文件类型
 ```
-sample.bin: ELF 64-bit LSB executable, x86-64, version 1\012-  (SYSV), statically linked, no section header\012- data
+(未跑 file)
 ```
 
 ## binwalk 扫描（前 60 行）

@@ -1,14 +1,14 @@
-# reverse-box run 47370160187
+# reverse-box run 47371700268
 
 - 样本: http://119.3.40.126/router_plugin/acc-gw.linux.amd64
 - sha256: c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e
 - size: 5037080
-- ops: upx,strings
+- ops: upx,file,strings
 - note: ARTEX 请求（网关代投）
 
 ## 文件类型
 ```
-(未跑 file)
+sample.bin: ELF 64-bit LSB executable, x86-64, version 1\012-  (SYSV), statically linked, no section header\012- data
 ```
 
 ## binwalk 扫描（前 60 行）

@@ -169,9 +169,10 @@ jobs:
 
           # 只带走 <5MB 的关键小文件（可执行体/证书/配置），大解包产物留在 runner
           mkdir -p keep
+          # 覆盖逆向常看的小文件：可执行体/证书/配置 + JS 与 macOS 资产（.asar/.plist/.strings）
           find payload out -type f -size -5M 2>/dev/null \
-            | grep -Ei '\.(exe|dll|so|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt)$' \
-            | head -60 | while read -r f; do
+            | grep -Ei '\.(exe|dll|so|dylib|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt|js|mjs|cjs|ts|html|plist|strings|asar|node|py|sh|ya?ml)$' \
+            | head -400 | while read -r f; do
                 mkdir -p "keep/$(dirname "$f")"; cp -p "$f" "keep/$f" 2>/dev/null || true
               done || true
           du -sh keep 2>/dev/null || true

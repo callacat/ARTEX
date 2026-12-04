@@ -36,6 +36,11 @@ on:
         required: false
         default: ''
         type: string
+      keep_ext:
+        description: '额外回传的文件扩展名，逗号分隔（如 dat,pak,asar；留空用默认白名单）'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -104,6 +109,7 @@ jobs:
       - name: 生成 report + manifest
         env:
           NOTE: ${{ inputs.note }}
+          KEEP_EXT: ${{ inputs.keep_ext }}
           URL: ${{ inputs.url }}
           OPS: ${{ inputs.ops }}
           RUN: ${{ github.run_id }}
@@ -169,9 +175,15 @@ jobs:
 
           # 只带走 <5MB 的关键小文件（可执行体/证书/配置），大解包产物留在 runner
           mkdir -p keep
-          # 覆盖逆向常看的小文件：可执行体/证书/配置 + JS 与 macOS 资产（.asar/.plist/.strings）
-          find payload out -type f -size -5M 2>/dev/null \
-            | grep -Ei '\.(exe|dll|so|dylib|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt|js|mjs|cjs|ts|html|plist|strings|asar|node|py|sh|ya?ml)$' \
+          # 回传白名单：默认覆盖逆向常看的小文件；调用方可用 keep_ext 指定额外类型
+          PAT='exe|dll|so|dylib|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt|js|mjs|cjs|ts|html|plist|strings|asar|node|py|sh|ya?ml'
+          MAXSZ=5M
+          if [ -n "${KEEP_EXT:-}" ]; then
+            PAT=$(echo "$KEEP_EXT" | tr ',' '|' | tr -d ' .')
+            MAXSZ=20M
+          fi
+          find payload out -type f -size -$MAXSZ 2>/dev/null \
+            | grep -Ei "\.((${PAT}))$" \
             | head -400 | while read -r f; do
                 mkdir -p "keep/$(dirname "$f")"; cp -p "$f" "keep/$f" 2>/dev/null || true
               done || true

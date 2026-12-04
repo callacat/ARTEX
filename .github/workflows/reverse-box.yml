@@ -218,7 +218,7 @@ jobs:
           set -uo pipefail
           gh run list --workflow reverse-box.yml --limit 100 --json databaseId,status \
             --jq '.[] | select(.status=="completed") | .databaseId' \
-            | grep -vx "${CUR}" | tail -n +6 \
+            | grep -vx "${CUR}" | tail -n +5 \
             | while read -r id; do
                 [ -n "$id" ] && gh run delete "$id" && echo "deleted run $id"
               done || true

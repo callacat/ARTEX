@@ -1,4 +1,4 @@
-# reverse-box run 47393668300
+# reverse-box run 47395342757
 
 - 样本: http://119.3.40.126/router_plugin/acc-gw.linux.amd64
 - sha256: c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e

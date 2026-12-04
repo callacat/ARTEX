@@ -1,7 +1,0 @@
-                       Ultimate Packer for eXecutables
-                          Copyright (C) 1996 - 2024
-UPX 4.2.4       Markus Oberhumer, Laszlo Molnar & John Reiser    May 9th 2024
-
-        File size         Ratio      Format      Name
-   --------------------   ------   -----------   -----------
-  13155496 ->   5037080   38.29%   linux/amd64   sample.bin

@@ -1,0 +1,4 @@
+{"run":"47403195416","sha256":"7f54ec60bcda83b98957fb789492c4cab90da35a8496e096f7315bcd147ac5cf","size":148182840,"ops":"binwalk","files":[
+{"path":"out/binwalk-scan.txt","size":106598,"sha256_16":"94167a0d9a8d3515"},
+{"path":"out/report.md","size":7663,"sha256_16":"f3aca559a1425430"},
+{"path":"out/manifest.json","size":140,"sha256_16":"b61edd7583b8eb58"}]}

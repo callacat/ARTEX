@@ -1,14 +1,14 @@
-# reverse-box run 47368849484
+# reverse-box run 47369554973
 
 - 样本: http://119.3.40.126/router_plugin/acc-gw.linux.amd64
 - sha256: c26e2cde79ef21991834a94232520d1e5ac2df88a6382cb436a61865a8d9c15e
 - size: 5037080
-- ops: file,strings,7z
+- ops: strings
 - note: ARTEX 请求（网关代投）
 
 ## 文件类型
 ```
-sample.bin: ELF 64-bit LSB executable, x86-64, version 1\012-  (SYSV), statically linked, no section header\012- data
+(未跑 file)
 ```
 
 ## binwalk 扫描（前 60 行）
@@ -18,37 +18,7 @@ sample.bin: ELF 64-bit LSB executable, x86-64, version 1\012-  (SYSV), staticall
 
 ## 7z 列表（前 60 行）
 ```
-
-7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
- 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
-
-Scanning the drive for archives:
-1 file, 5037080 bytes (4920 KiB)
-
-Listing archive: sample.bin
-
-
-ERROR: sample.bin : Cannot open the file as archive
-
-
-
-Errors: 1
-
-7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
- 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
-
-Scanning the drive for archives:
-1 file, 5037080 bytes (4920 KiB)
-
-Extracting archive: sample.bin
-ERROR: sample.bin
-Cannot open the file as archive
-
-
-Can't open as archive: 1
-Files: 0
-Size:       0
-Compressed: 0
+(未跑 7z)
 ```
 
 ## upx

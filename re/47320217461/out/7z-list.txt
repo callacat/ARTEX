@@ -1,0 +1,307 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 53908040 bytes (52 MiB)
+
+Listing archive: sample.bin
+
+--
+Path = sample.bin
+Type = PE
+Physical Size = 53908040
+CPU = x86
+Characteristics = Executable 32-bit NoRelocs
+Created = 2018-02-22 03:33:58
+Headers Size = 1024
+Checksum = 53923901
+Image Size = 1294336
+Section Alignment = 4096
+File Alignment = 512
+Code Size = 28160
+Initialized Data Size = 439808
+Uninitialized Data Size = 16896
+Linker Version = 8.0
+OS Version = 4.0
+Image Version = 6.0
+Subsystem Version = 4.0
+Subsystem = Windows GUI
+DLL Characteristics = Relocated NX-Compatible NoSEH TerminalServerAware
+Stack Reserve = 1048576
+Stack Commit = 4096
+Heap Reserve = 1048576
+Heap Commit = 4096
+Virtual Address = 0x400000
+Comment = 
+{
+FileVersion: 4.0.1.0
+ProductVersion: 4.0.1.0
+ProductVersion: 4.1.5.0
+Comments: 上海雷神网络科技有限公司
+CompanyName: 上海雷神网络科技有限公司
+FileDescription: 雷神加速器（扫码版）安装程序
+LegalCopyright: (C) 2017 aceui.cn. All Rights Reserved.
+LegalTrademarks: LeiGod_netbar_qr
+ProductName: 雷神加速器（扫码版）
+Data Directories: 16
+{
+index=1 name=IMPORT VA=0x9B80 Size=160
+index=2 name=RESOURCE VA=0x130000 Size=46432
+index=4 name=SECURITY VA=0x33656B0 Size=15256
+index=12 name=IAT VA=0x8000 Size=708
+}
+}
+
+----------
+Path = .text
+Size = 27765
+Packed Size = 28160
+Virtual Size = 27765
+Characteristics = Code Execute Read
+Offset = 1024
+Virtual Address = 0x1000
+
+Path = .rdata
+Size = 10882
+Packed Size = 11264
+Virtual Size = 10882
+Characteristics = InitializedData Read
+Offset = 29184
+Virtual Address = 0x8000
+
+Path = .data
+Size = 512
+Packed Size = 512
+Virtual Size = 423612
+Characteristics = InitializedData Read Write
+Offset = 40448
+Virtual Address = 0xB000
+
+Path = .ndata
+Size = 0
+Packed Size = 0
+Virtual Size = 774144
+Characteristics = UninitializedData Read Write
+Offset = 0
+Virtual Address = 0x73000
+
+Path = .rsrc/2052/version.txt
+Size = 1476
+Packed Size = 1476
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/1
+Size = 18067
+Packed Size = 18067
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/2.ico
+Size = 9662
+Packed Size = 9640
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/3.ico
+Size = 4286
+Packed Size = 4264
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/4.ico
+Size = 3774
+Packed Size = 3752
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/5.ico
+Size = 2238
+Packed Size = 2216
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/6.ico
+Size = 1406
+Packed Size = 1384
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/7.ico
+Size = 1150
+Packed Size = 1128
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/8.ico
+Size = 766
+Packed Size = 744
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/ICON/9.ico
+Size = 318
+Packed Size = 296
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/105
+Size = 514
+Packed Size = 514
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/106
+Size = 248
+Packed Size = 248
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/111
+Size = 238
+Packed Size = 238
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/205
+Size = 494
+Packed Size = 494
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/206
+Size = 228
+Packed Size = 228
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/DIALOG/211
+Size = 218
+Packed Size = 218
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/GROUP_ICON/103
+Size = 132
+Packed Size = 132
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/1033/MANIFEST/1
+Size = 1081
+Packed Size = 1081
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = CERTIFICATE
+Size = 15256
+Packed Size = 15256
+Virtual Size = 15256
+Characteristics = 
+Offset = 53892784
+Virtual Address = 
+
+Path = [0]
+Size = 53805232
+Packed Size = 53805232
+Virtual Size = 53805232
+Characteristics = 
+Offset = 87552
+Virtual Address = 
+
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 53908040 bytes (52 MiB)
+
+Extracting archive: sample.bin
+--
+Path = sample.bin
+Type = PE
+Physical Size = 53908040
+CPU = x86
+Characteristics = Executable 32-bit NoRelocs
+Created = 2018-02-22 03:33:58
+Headers Size = 1024
+Checksum = 53923901
+Image Size = 1294336
+Section Alignment = 4096
+File Alignment = 512
+Code Size = 28160
+Initialized Data Size = 439808
+Uninitialized Data Size = 16896
+Linker Version = 8.0
+OS Version = 4.0
+Image Version = 6.0
+Subsystem Version = 4.0
+Subsystem = Windows GUI
+DLL Characteristics = Relocated NX-Compatible NoSEH TerminalServerAware
+Stack Reserve = 1048576
+Stack Commit = 4096
+Heap Reserve = 1048576
+Heap Commit = 4096
+Virtual Address = 0x400000
+Comment = 
+{
+FileVersion: 4.0.1.0
+ProductVersion: 4.0.1.0
+ProductVersion: 4.1.5.0
+Comments: 上海雷神网络科技有限公司
+CompanyName: 上海雷神网络科技有限公司
+FileDescription: 雷神加速器（扫码版）安装程序
+LegalCopyright: (C) 2017 aceui.cn. All Rights Reserved.
+LegalTrademarks: LeiGod_netbar_qr
+ProductName: 雷神加速器（扫码版）
+Data Directories: 16
+{
+index=1 name=IMPORT VA=0x9B80 Size=160
+index=2 name=RESOURCE VA=0x130000 Size=46432
+index=4 name=SECURITY VA=0x33656B0 Size=15256
+index=12 name=IAT VA=0x8000 Size=708
+}
+}
+
+Everything is Ok
+
+Files: 24
+Size:       53905943
+Compressed: 53908040

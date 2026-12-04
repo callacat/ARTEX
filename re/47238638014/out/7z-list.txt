@@ -1,0 +1,231 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 148182840 bytes (142 MiB)
+
+Listing archive: sample.bin
+
+--
+Path = sample.bin
+Type = PE
+Physical Size = 148182840
+CPU = x86
+Characteristics = Executable 32-bit
+Created = 2026-10-29 07:34:42
+Headers Size = 1024
+Checksum = 148216822
+Image Size = 148254720
+Section Alignment = 4096
+File Alignment = 512
+Code Size = 10813440
+Initialized Data Size = 137426432
+Uninitialized Data Size = 0
+Linker Version = 14.44
+OS Version = 6.0
+Image Version = 0.0
+Subsystem Version = 6.0
+Subsystem = Windows GUI
+DLL Characteristics = Relocated NX-Compatible TerminalServerAware
+Stack Reserve = 1048576
+Stack Commit = 4096
+Heap Reserve = 1048576
+Heap Commit = 4096
+Virtual Address = 0x400000
+Comment = 
+{
+FileVersion: 11.3.3.2
+ProductVersion: 11.3.3.2
+CompanyName: 雷神（武汉）技术有限公司
+FileDescription: 雷神加速器安装程序
+LegalCopyright: Copyright ©2015 - 2024 雷神加速器
+ProductName: 雷神加速器
+Data Directories: 16
+{
+index=0 name=EXPORT VA=0x8C3B5B0 Size=84
+index=1 name=IMPORT VA=0x8C3B604 Size=400
+index=2 name=RESOURCE VA=0x8CF9000 Size=19768
+index=4 name=SECURITY VA=0x8D4C400 Size=21304
+index=5 name=BASERELOC VA=0x8CFE000 Size=413136
+index=6 name=DEBUG VA=0x8C06378 Size=84
+index=9 name=TLS VA=0x8C06400 Size=24
+index=10 name=LOAD_CONFIG VA=0x8C062B8 Size=64
+index=12 name=IAT VA=0xA51000 Size=2420
+}
+}
+
+----------
+Path = .text
+Size = 10813137
+Packed Size = 10813440
+Virtual Size = 10813137
+Characteristics = Code Execute Read
+Offset = 1024
+Virtual Address = 0x1000
+
+Path = .rdata
+Size = 136240162
+Packed Size = 136240640
+Virtual Size = 136240162
+Characteristics = InitializedData Read
+Offset = 10814464
+Virtual Address = 0xA51000
+
+Path = .data
+Size = 348160
+Packed Size = 348160
+Virtual Size = 427056
+Characteristics = InitializedData Read Write
+Offset = 147055104
+Virtual Address = 0x8C3F000
+
+Path = .qtmetad
+Size = 1394
+Packed Size = 1536
+Virtual Size = 1394
+Characteristics = InitializedData Shared Read
+Offset = 147403264
+Virtual Address = 0x8CA8000
+
+Path = .qtmimed
+Size = 322789
+Packed Size = 323072
+Virtual Size = 322789
+Characteristics = InitializedData Shared Read
+Offset = 147404800
+Virtual Address = 0x8CA9000
+
+Path = .fptable
+Size = 128
+Packed Size = 512
+Virtual Size = 128
+Characteristics = InitializedData Read Write
+Offset = 147727872
+Virtual Address = 0x8CF8000
+
+Path = .rsrc/version.txt
+Size = 1238
+Packed Size = 1238
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/ICON/1.ico
+Size = 1342
+Packed Size = 1320
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/ICON/2.ico
+Size = 5182
+Packed Size = 5160
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/ICON/3.ico
+Size = 11582
+Packed Size = 11560
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/GROUP_ICON/IDI_ICON1
+Size = 48
+Packed Size = 48
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc/MANIFEST/1
+Size = 649
+Packed Size = 649
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .reloc
+Size = 413136
+Packed Size = 413184
+Virtual Size = 413136
+Characteristics = InitializedData Discardable Read
+Offset = 147748352
+Virtual Address = 0x8CFE000
+
+Path = CERTIFICATE
+Size = 21304
+Packed Size = 21304
+Virtual Size = 21304
+Characteristics = 
+Offset = 148161536
+Virtual Address = 
+
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 148182840 bytes (142 MiB)
+
+Extracting archive: sample.bin
+--
+Path = sample.bin
+Type = PE
+Physical Size = 148182840
+CPU = x86
+Characteristics = Executable 32-bit
+Created = 2026-10-29 07:34:42
+Headers Size = 1024
+Checksum = 148216822
+Image Size = 148254720
+Section Alignment = 4096
+File Alignment = 512
+Code Size = 10813440
+Initialized Data Size = 137426432
+Uninitialized Data Size = 0
+Linker Version = 14.44
+OS Version = 6.0
+Image Version = 0.0
+Subsystem Version = 6.0
+Subsystem = Windows GUI
+DLL Characteristics = Relocated NX-Compatible TerminalServerAware
+Stack Reserve = 1048576
+Stack Commit = 4096
+Heap Reserve = 1048576
+Heap Commit = 4096
+Virtual Address = 0x400000
+Comment = 
+{
+FileVersion: 11.3.3.2
+ProductVersion: 11.3.3.2
+CompanyName: 雷神（武汉）技术有限公司
+FileDescription: 雷神加速器安装程序
+LegalCopyright: Copyright ©2015 - 2024 雷神加速器
+ProductName: 雷神加速器
+Data Directories: 16
+{
+index=0 name=EXPORT VA=0x8C3B5B0 Size=84
+index=1 name=IMPORT VA=0x8C3B604 Size=400
+index=2 name=RESOURCE VA=0x8CF9000 Size=19768
+index=4 name=SECURITY VA=0x8D4C400 Size=21304
+index=5 name=BASERELOC VA=0x8CFE000 Size=413136
+index=6 name=DEBUG VA=0x8C06378 Size=84
+index=9 name=TLS VA=0x8C06400 Size=24
+index=10 name=LOAD_CONFIG VA=0x8C062B8 Size=64
+index=12 name=IAT VA=0xA51000 Size=2420
+}
+}
+
+Everything is Ok
+
+Files: 14
+Size:       148180251
+Compressed: 148182840

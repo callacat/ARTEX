@@ -1,0 +1,1 @@
+sample.bin: ELF 64-bit LSB executable, x86-64, version 1\012-  (SYSV), statically linked, no section header\012- data

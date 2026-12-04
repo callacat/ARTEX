@@ -1,1 +1,0 @@
-sample.bin: PE32 executable for MS Windows 4.00 (GUI), Intel i386\012- , Nullsoft Installer self-extracting archive, 5 sections\012- data

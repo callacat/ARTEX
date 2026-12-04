@@ -1,0 +1,192 @@
+name: reverse-box
+
+# ARTEX 外挂逆向箱（2026-12-04 东哥定调：重活搬 GitHub Actions，本机/容器只做轻量核验）
+#
+# 用途：ARTEX 或老马发现「值得摊开的样本」（安装包/PE/APK/固件），只交出 URL + 想做哪几步，
+# 由 runner 下载、校验、解包、出清单，产物 = 一份 report.md + manifest.json 提交回仓库。
+# ARTEX 侧读 raw 文件即可继续分析，容器里不留大文件（教训：一轮 binwalk 在 oraarm 吃掉 67G）。
+#
+# 调用（老马侧脚本 /root/.hermes/scripts/ci-reverse.sh 封装）：
+#   gh workflow run reverse-box.yml -f url=<样本URL> -f ops=file,binwalk,7z -f sha256=<可选> -f note=<可选>
+#
+# 硬红线：
+#   - ops 走白名单 case，不接受任意命令；
+#   - 单样本 ≤300MB、总时长 ≤20min、解包产物不提交（只提交 report/manifest + <5MB 关键小文件）；
+#   - 不访问内网目标（runner 是公网，天然隔离）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: '样本 URL（公网直链）'
+        required: true
+        type: string
+      ops:
+        description: '操作白名单，逗号分隔：file,7z,binwalk,strings,upx'
+        required: true
+        default: 'file,strings'
+        type: string
+      sha256:
+        description: '期望 sha256（可选，给了就硬校验）'
+        required: false
+        default: ''
+        type: string
+      note:
+        description: '这单要回答什么问题（可选，写进报告头）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 准备工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq p7zip-full binwalk upx-ucl file >/dev/null
+          binwalk --help >/dev/null 2>&1 && echo "binwalk ok"
+
+      - name: 下载样本（≤300MB）
+        id: dl
+        env:
+          URL: ${{ inputs.url }}
+          SHA: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/re && cd work/re
+          curl -fsSL --max-time 600 --max-filesize 314572800 -o sample.bin "$URL"
+          ls -l sample.bin
+          echo "size=$(stat -c%s sample.bin)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum sample.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          if [ -n "${SHA:-}" ]; then
+            echo "$SHA  sample.bin" | sha256sum -c -
+          fi
+
+      - name: 执行 ops（白名单）
+        env:
+          OPS: ${{ inputs.ops }}
+        run: |
+          set -uo pipefail
+          cd work/re
+          mkdir -p out
+          IFS=',' read -ra LIST <<< "$OPS"
+          for op in "${LIST[@]}"; do
+            op=$(echo "$op" | tr -d ' ')
+            case "$op" in
+              file)
+                file -k sample.bin > out/file.txt 2>&1 ;;
+              7z)
+                timeout 300 7z l -slt sample.bin > out/7z-list.txt 2>&1 || true
+                timeout 300 7z x -y -opayload sample.bin >> out/7z-list.txt 2>&1 || true ;;
+              binwalk)
+                timeout 480 binwalk sample.bin > out/binwalk-scan.txt 2>&1 || true
+                timeout 480 binwalk -e --run-as=root sample.bin >> out/binwalk-scan.txt 2>&1 || true ;;
+              strings)
+                strings -n 8 sample.bin | head -3000 > out/strings.txt ;;
+              upx)
+                timeout 120 upx -l sample.bin > out/upx.txt 2>&1 || true ;;
+              *)
+                echo "skip unknown op: $op" >> out/ops-skipped.txt ;;
+            esac
+            echo "[op] $op done"
+          done
+          du -sh out payload 2>/dev/null || true
+
+      - name: 生成 report + manifest
+        env:
+          NOTE: ${{ inputs.note }}
+          URL: ${{ inputs.url }}
+          OPS: ${{ inputs.ops }}
+          RUN: ${{ github.run_id }}
+          SHA: ${{ steps.dl.outputs.sha }}
+          SIZE: ${{ steps.dl.outputs.size }}
+        run: |
+          set -euo pipefail
+          cd work/re
+          {
+            echo "# reverse-box run $RUN"
+            echo
+            echo "- 样本: $URL"
+            echo "- sha256: $SHA"
+            echo "- size: $SIZE"
+            echo "- ops: $OPS"
+            echo "- note: ${NOTE:-（无）}"
+            echo
+            echo "## 文件类型"
+            echo '```'
+            head -40 out/file.txt 2>/dev/null || echo "(未跑 file)"
+            echo '```'
+            echo
+            echo "## binwalk 扫描（前 60 行）"
+            echo '```'
+            head -60 out/binwalk-scan.txt 2>/dev/null || echo "(未跑 binwalk)"
+            echo '```'
+            echo
+            echo "## upx"
+            echo '```'
+            head -20 out/upx.txt 2>/dev/null || echo "(未跑 upx)"
+            echo '```'
+            echo
+            echo "## 关键字符串（前 80 行，完整见 out/strings.txt 前 3000 条）"
+            echo '```'
+            head -80 out/strings.txt 2>/dev/null || echo "(未跑 strings)"
+            echo '```'
+          } > out/report.md
+
+          # manifest：解包树里最大的 200 个文件（名字/大小/sha256 前 16 位），产物不提交
+          {
+            echo "{\"run\":\"$RUN\",\"sha256\":\"$SHA\",\"size\":$SIZE,\"ops\":\"$OPS\",\"files\":["
+            first=1
+            for d in payload out; do
+              [ -d "$d" ] || continue
+              find "$d" -type f -printf '%s\t%p\n' 2>/dev/null | sort -rn | head -200 | while IFS=$'\t' read -r sz p; do
+                h=$(sha256sum "$p" | cut -c1-16)
+                [ $first -eq 1 ] && first=0 || echo ","
+                printf '{"path":"%s","size":%s,"sha256_16":"%s"}' "$p" "$sz" "$h"
+              done
+            done
+            echo "]}"
+          } > out/manifest.json
+
+          # 只带走 <5MB 的关键小文件（可执行体/证书/配置），大解包产物留在 runner
+          mkdir -p keep
+          find payload out -type f -size -5M 2>/dev/null \
+            | grep -Ei '\.(exe|dll|so|bin|pem|crt|cer|json|ini|cfg|conf|xml|db|sqlite|txt)$' \
+            | head -60 | while read -r f; do
+                mkdir -p "keep/$(dirname "$f")"; cp -p "$f" "keep/$f" 2>/dev/null || true
+              done
+          du -sh keep 2>/dev/null || true
+
+      - name: 提交结果回仓库
+        env:
+          RUN: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          dest="re/$RUN"
+          rm -rf "$dest"
+          mkdir -p "$dest"
+          cp work/re/out/report.md work/re/out/manifest.json "$dest"/
+          [ -d work/re/keep ] && cp -r work/re/keep/* "$dest"/ 2>/dev/null || true
+          cat > "$dest/README.md" <<EOF
+          # reverse-box $RUN
+
+          样本与操作见 report.md；manifest.json 列出解包树里最大的 200 个文件（产物本身不提交）。
+
+          读取方式（ARTEX / 老马）：
+          \`GET https://api.github.com/repos/${{ github.repository }}/contents/re/$RUN/report.md?ref=main\`（带 token）
+          或 raw：\`https://raw.githubusercontent.com/${{ github.repository }}/main/re/$RUN/report.md\`
+          EOF
+          git config user.name "reverse-box"
+          git config user.email "reverse-box@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "re: run $RUN ($(date -u +%FT%TZ))" || { echo "nothing to commit"; exit 0; }
+          git pull --rebase origin main || true
+          git push

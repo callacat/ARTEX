@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### 逆向外挂（reverse-box）
+
+#### 新增的功能
+
+- 新增 `reverse-box` workflow（`workflow_dispatch`）：样本只交 URL + 操作白名单
+  （`file/7z/binwalk/strings/upx`），由 GitHub runner 下载、校验 sha256、解包、出 manifest，
+  产物落 `re/<run_id>/`（report.md + manifest.json + <5MB 关键小文件），**解包大产物留在 runner**。
+  动机：ARTEX 在 oraarm 上跑一轮 binwalk 产生 67G 中间层（CMP-590 磁盘告警），
+  这类确定性重活按 D7 推 CI；ARTEX 只负责发现样本与读结论，容器不再落盘大文件。
+
 ## [v0.4.1] - 2026-12-04
 
 ### LLM 故障转移

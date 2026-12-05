@@ -1,0 +1,39 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 4895704 bytes (4781 KiB)
+
+Listing archive: sample.bin
+
+--
+Path = sample.bin
+Type = gzip
+Headers Size = 10
+
+----------
+Path = sample
+Size = 12421120
+Packed Size = 4895704
+Modified = 
+Host OS = Unix
+CRC = F34F7700
+
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 4895704 bytes (4781 KiB)
+
+Extracting archive: sample.bin
+--
+Path = sample.bin
+Type = gzip
+Headers Size = 10
+
+Everything is Ok
+
+Size:       12421120
+Compressed: 4895704

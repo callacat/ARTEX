@@ -1,6 +1,0 @@
-{"run":"47489031770","sha256":"d067e113303e18110d8c65735870b2b8ff4dcf188c6aa1981012b420b3ea929c","size":4895704,"ops":"file,7z,strings","files":[
-{"path":"payload/sample","size":12421120,"sha256_16":"a19cfb21e02c3957"}{"path":"out/strings.txt","size":9826,"sha256_16":"7c76bc954eedf6e9"},
-{"path":"out/report.md","size":1757,"sha256_16":"7e1fbbf9dc77ca5b"},
-{"path":"out/7z-list.txt","size":711,"sha256_16":"f914e6a1bbdc6719"},
-{"path":"out/manifest.json","size":218,"sha256_16":"89d96e7746c92adc"},
-{"path":"out/file.txt","size":96,"sha256_16":"3a706799988ff70f"}]}

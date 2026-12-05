@@ -1,1 +1,0 @@
-sample.bin: gzip compressed data, from Unix\012- , original size modulo 2^32 12421120\012- data
